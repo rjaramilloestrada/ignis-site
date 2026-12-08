@@ -152,7 +152,6 @@ export default function Ladder({ onShowCases }) {
     <Reveal as="section" id="servicios" className="section section-ladder" data-texture="true">
       <EmberLine />
       <SectionHead
-        label={intro.label}
         lines={[intro.headline[0], <span className="ac ac-burn">{intro.headline[1]}</span>]}
         subtext={intro.subtext}
       />
@@ -184,7 +183,7 @@ export default function Ladder({ onShowCases }) {
           num="03"
           kicker="Paso 03 · La solución"
           name="Con tu equipo, sin dependencia"
-          desc="Dos formas de resolverlo. El diagnóstico dice cuál va primero."
+          desc="Taller o software a la medida; el diagnóstico define cuál va primero."
           lit={stage >= 3}
           id="paso-solucion"
         >

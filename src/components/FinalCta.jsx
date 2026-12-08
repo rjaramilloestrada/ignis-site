@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion'
 import Reveal from './Reveal.jsx'
 import FireCanvas from './FireCanvas.jsx'
-import SplitText from './motif/SplitText.jsx'
 import Magnetic from './motif/Magnetic.jsx'
 import { waLink } from '../constants.js'
 import { fadeUp } from '../motion.js'
@@ -15,15 +14,10 @@ export default function FinalCta() {
       <FireCanvas variant="cta" intensity={0.6} />
       <div className="final-vignette" aria-hidden="true" />
       <div className="final-inner">
-        <motion.div variants={fadeUp} className="final-label">
-          — Siguiente paso
-        </motion.div>
-        <SplitText
-          as="h2"
-          mode="lines"
-          className="final-headline"
-          lines={['Empieza por', <span className="ac ac-burn">el diagnóstico.</span>]}
-        />
+        <h2 className="final-headline">
+          <span className="sec-line">Empieza por</span>
+          <span className="sec-line ac ac-burn">el diagnóstico.</span>
+        </h2>
         <motion.p variants={fadeUp} className="final-body">
           Una Auditoría a la medida te dice si tu problema es la gente, el proceso o los dos. Con
           entregable y con siguiente paso claro. Elige el alcance: Flash o Framework remoto.

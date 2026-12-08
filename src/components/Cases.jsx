@@ -18,8 +18,7 @@ export default function Cases({ filter, onChange }) {
     <Reveal as="section" id="casos" className="section section-cases" data-texture="true">
       <EmberLine />
       <SectionHead
-        label="— Casos reales"
-        lines={['Ya lo', <span className="ac ac-burn">entregamos.</span>]}
+        lines={['Casos que', <span className="ac ac-burn">ya entregamos</span>]}
         subtext="Taller y software en producción, en cinco industrias. Dos casos van sin nombre por confidencialidad: los datos son reales."
       />
 

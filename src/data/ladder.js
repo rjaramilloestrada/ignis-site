@@ -54,17 +54,16 @@ export const DIAGNOSIS_BOTH_NOTE =
 
 export const LADDER = {
   intro: {
-    label: '— Servicios',
-    headline: ['Diagnóstico primero.', 'Solución después.'],
+    headline: ['Auditamos tu operación', 'y resolvemos lo que encontramos'],
     subtext:
-      'No vendemos un catálogo. Vendemos un camino: una auditoría que dice qué te pasa y dos formas de resolverlo con tu equipo.',
+      'Una auditoría pagada identifica si el problema está en cómo tu equipo usa la IA, en un proceso manual o en ambos. Después lo resolvemos con un taller, con software a la medida o con los dos.',
   },
   audit: {
     id: STEP.AUDIT,
     num: '01',
     kicker: 'Paso 01 · Punto de entrada',
     name: 'Auditoría a la medida',
-    desc: 'Un diagnóstico pagado, con entregable, escalado a tu tamaño. Miramos cómo trabaja tu gente y cómo corren tus procesos, y te decimos dónde está el problema real. A veces es uno. A veces son los dos.',
+    desc: 'Un diagnóstico pagado, con entregable, escalado a tu tamaño. Miramos cómo trabaja tu gente y cómo corren tus procesos, y te decimos si el problema real está en uno de los dos o en ambos.',
     levels: AUDIT_LEVELS,
     cta: { label: 'Pedir mi auditoría', waKey: 'auditoria' },
   },

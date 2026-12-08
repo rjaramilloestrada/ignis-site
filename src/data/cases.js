@@ -46,13 +46,17 @@ export const CASES = [
     industry: 'Seguros',
     steps: [STEP.SOFTWARE],
     type: 'Software a la medida · Seguros',
-    name: 'Bróker de seguros con más de 300 clientes activos',
-    desc: 'Una cartera de más de 300 clientes activos atendida a mano. Software a la medida sobre el servicio a esa cartera, entrando por un ancla: un alcance recortado y autocontenible, en producción, antes de discutir cualquier fase 2.',
-    variant: 'metrics',
-    metrics: [
-      { num: '300+', lbl: 'Clientes activos en cartera' },
-      { num: 'Ancla', lbl: 'Fase 1 · alcance autocontenible' },
-      { num: 'Fase 2', lbl: 'Solo sobre resultados' },
+    // Sin cifra de cartera (dic 2026): un número redondo de un cliente
+    // anónimo no se puede verificar. Si el cliente autoriza su nombre, se
+    // puede volver a contar con nombre y contexto.
+    name: 'Bróker de seguros que atendía su cartera de clientes a mano',
+    desc: 'La cartera de clientes activos del bróker se atendía a mano. Software a la medida sobre el servicio a esa cartera, entrando por un ancla: un alcance recortado y autocontenible, en producción, antes de discutir cualquier fase 2.',
+    variant: 'benefits',
+    benefitsEyebrow: '— El proyecto',
+    benefits: [
+      'Servicio a la cartera de clientes activos, hasta hoy manual',
+      'Entrada por ancla: alcance recortado y autocontenible, en producción',
+      'Fase 2 solo después de que el ancla demuestre valor',
     ],
   },
   {
@@ -104,15 +108,10 @@ export const CASES = [
     steps: [STEP.SOFTWARE],
     type: 'Software a la medida · PWA en producción',
     name: 'PULSE: Beat & Burn',
-    desc: 'PWA de fitness construida desde cero con sistema de créditos para clases, dashboard administrativo completo con agendamiento, gestión de instructores, reportes financieros y motor de promociones. Auditoría de seguridad de 26 puntos para procesamiento de pagos en producción.',
+    desc: 'PWA de fitness construida desde cero con sistema de créditos para clases, dashboard administrativo completo con agendamiento, gestión de instructores, reportes financieros y motor de promociones. Auditoría de seguridad de 26 puntos para procesamiento de pagos en producción. En su primera semana abierta al público, la app registró más de 125 transacciones de más de 100 usuarios, por un total superior a USD 2,500 (fuente: reportes financieros del dashboard de PULSE).',
+    // Sin tira de métricas (dic 2026): las cifras van en una frase con
+    // contexto y fuente, dentro de desc.
     stack: 'React 18 · TypeScript · Express.js · PostgreSQL · PayPhone',
-    variant: 'metrics',
-    metrics: [
-      { num: '$2,500+', lbl: 'Revenue primera semana' },
-      { num: '100+', lbl: 'Usuarios activos' },
-      { num: '125+', lbl: 'Transacciones' },
-      { num: '26 pts', lbl: 'Auditoría de seguridad' },
-    ],
   },
   {
     id: 'glipy',

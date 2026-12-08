@@ -1,30 +1,34 @@
-// Cómo trabajamos — 4 pasos alineados a la escalera (sep 2026). El paso 01 ES
-// la Auditoría a la medida: un producto con entregable, no una llamada de
-// cortesía.
+// Cómo trabajamos — qué recibes en cada etapa (rev. dic 2026). Se muestra como
+// tabla de entregables, no como pasos numerados en cajas iguales.
 
 export const PROCESS = [
   {
-    num: '01',
-    tag: 'Producto con entregable',
-    title: 'Auditoría a la medida',
-    desc: 'No es una reunión de ventas. Tiene alcance, se escala a tu tamaño y deja un entregable: el diagnóstico de tu operación. Flash, Framework remoto o completa.',
+    stage: 'Auditoría a la medida',
+    when: 'Flash, Framework remoto u on-site',
+    deliverable:
+      'Un documento de diagnóstico de tu operación. La Flash cubre un proceso o área; la Framework remoto, de 2 a 3 áreas con un roadmap de qué hacer y en qué orden.',
   },
   {
-    num: '02',
-    tag: 'Gente · Proceso · Ambos',
-    title: 'Diagnóstico',
-    desc: 'Te decimos cuál es el problema real y qué paso viene después. Sin obligarte a elegir uno solo.',
+    stage: 'Diagnóstico',
+    when: 'Gente, proceso o ambos',
+    deliverable:
+      'La conclusión de la auditoría: si el problema está en cómo tu equipo usa la IA, en un proceso manual o en los dos, y cuál conviene atacar primero.',
   },
   {
-    num: '03',
-    tag: 'Taller o software',
-    title: 'Construcción',
-    desc: 'Taller de 2 sesiones sobre tu trabajo real, o software con un ancla en producción antes de cualquier fase 2. Entregables verificables. Sin sorpresas al final.',
+    stage: 'Construcción',
+    when: 'Taller o software',
+    deliverable:
+      'Taller: 2 sesiones con currículo armado sobre tus procesos y el framework RCTFL. Software: un ancla, es decir un alcance recortado que funciona en producción antes de discutir una fase 2.',
   },
   {
-    num: '04',
-    tag: 'Sin dependencia',
-    title: 'Entrega',
-    desc: 'Tu equipo se queda con el método, con el software o con los dos. No necesitas volver a llamarnos para que funcione.',
+    stage: 'Entrega',
+    when: 'Método, software o ambos',
+    deliverable:
+      'Tu equipo se queda con el método documentado, con el software documentado y en producción, o con los dos, y los opera sin soporte de IGNIS.',
   },
 ]
+
+export const PROCESS_CASE = {
+  client: 'Grupo Gráfico Abad',
+  text: 'pasó por estas etapas con un taller: 2 sesiones construidas sobre los flujos reales de la imprenta, con Claude Teams, NotebookLM y el framework RCTFL. El cliente evaluó el taller con 10/10.',
+}

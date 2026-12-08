@@ -33,7 +33,6 @@ export default function Faq() {
       <div className="faq-layout">
         <SectionHead
           className="faq-head"
-          label="— Preguntas directas"
           lines={['Lo que te', <span className="ac ac-burn">estás preguntando.</span>]}
           subtext="Respuestas cortas, con los mismos hechos que ves arriba."
         />

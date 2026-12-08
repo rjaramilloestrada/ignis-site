@@ -34,7 +34,6 @@ export default function Hero() {
         <FireCanvas variant="hero" heat={heat} />
       </motion.div>
       <div className="hero-vignette" />
-      <div className="hero-glow" aria-hidden="true" />
 
       <motion.div
         className="hero-content"
@@ -43,10 +42,6 @@ export default function Hero() {
         initial="hidden"
         animate={ready ? 'show' : 'hidden'}
       >
-        <motion.div variants={fadeUp} transition={{ delay: LOAD.label }} className="hero-label">
-          Guayaquil, Ecuador — LATAM
-        </motion.div>
-
         <SplitText
           as="h1"
           mode="letters"
@@ -71,7 +66,7 @@ export default function Hero() {
 
         <motion.p variants={fadeUp} transition={{ delay: LOAD.body }} className="hero-body">
           Diagnosticamos cuál de los dos es tu problema real, o si son ambos, y lo resolvemos con tu
-          equipo. Sin crear dependencia hacia nosotros.
+          equipo para que después lo opere sin nosotros.
         </motion.p>
 
         <motion.div className="hero-ctas" variants={stagger(LOAD.ctas, STAGGER.base)}>
