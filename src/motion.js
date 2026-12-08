@@ -51,7 +51,7 @@ export const scaleIn = fadeUp
 // Ámbar → acento: el "encendido" de los acentos.
 export const ignite = {
   hidden: { color: '#D4B07E' },
-  show: { color: '#DB9A76', transition: { duration: 0.3, ease: EASE_IGNITE } },
+  show: { color: '#FF4400', transition: { duration: 0.3, ease: EASE_IGNITE } },
 }
 
 export const drawPath = {

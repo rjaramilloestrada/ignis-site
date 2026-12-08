@@ -6,7 +6,7 @@
    Bordes duros, cero border-radius. Sin glows: lo que destaca, destaca por
    contraste, tamaño o posición; las sombras, neutras y cortas.
    Rev. dic 2026: fondo carbón cálido (no negro puro), acentos desaturados con
-   contraste >= 7:1, tipografía Bricolage Grotesque (títulos) + IBM Plex Sans /
+   naranja de marca #FF4400 sin glows, tipografía Bricolage Grotesque (títulos) + IBM Plex Sans /
    Mono (texto), auto-hospedadas. Montserrat queda solo para el logotipo.
    =========================================================================== */
 
@@ -17,7 +17,8 @@
   --bg: #171513;      /* carbón cálido, decisión de marca (no negro puro) */
   --bg-2: #1C1A17;
   --bg-3: #221F1B;
-  --accent: #DB9A76;  /* brasa desaturada: 7.7:1 sobre --bg */
+  --accent: #FF4400;  /* naranja de marca (acordado). Solo en botones, acentos
+                         de títulos y numerales; el texto chico va en neutro */
   --amber: #D4B07E;   /* 8.9:1 sobre --bg */
   --on-accent: #14120F;
   --white: #FFFFFF;
@@ -513,7 +514,7 @@ nav.menu-open { background: var(--bg); border-color: transparent; }
   height: 320px;
   pointer-events: none;
   opacity: .5;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><g fill='%23DB9A76' fill-opacity='0.08' font-family='monospace' font-size='11'><text x='6' y='14'>0</text><text x='44' y='24'>/</text><text x='84' y='12'>1</text><text x='20' y='52'>*</text><text x='64' y='58'>^</text><text x='100' y='48'>|</text><text x='8' y='92'>&gt;</text><text x='50' y='100'>·</text><text x='90' y='88'>\\</text><text x='30' y='116'>&lt;</text></g></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><g fill='%23FF4400' fill-opacity='0.08' font-family='monospace' font-size='11'><text x='6' y='14'>0</text><text x='44' y='24'>/</text><text x='84' y='12'>1</text><text x='20' y='52'>*</text><text x='64' y='58'>^</text><text x='100' y='48'>|</text><text x='8' y='92'>&gt;</text><text x='50' y='100'>·</text><text x='90' y='88'>\\</text><text x='30' y='116'>&lt;</text></g></svg>");
   -webkit-mask-image: radial-gradient(ellipse at top right, #000, transparent 70%);
   mask-image: radial-gradient(ellipse at top right, #000, transparent 70%);
 }
