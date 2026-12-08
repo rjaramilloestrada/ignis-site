@@ -82,7 +82,7 @@ export default function FireCanvas({ variant = 'hero', intensity = 1, heat }) {
             c.height = Math.ceil(px * dpr)
             const cc = c.getContext('2d')
             cc.setTransform(dpr, 0, 0, dpr, 0, 0)
-            cc.font = `500 ${size}px 'JetBrains Mono', monospace`
+            cc.font = `500 ${size}px 'IBM Plex Mono', monospace`
             cc.textAlign = 'center'
             cc.textBaseline = 'middle'
             cc.fillStyle = bandColor(b)
@@ -120,7 +120,7 @@ export default function FireCanvas({ variant = 'hero', intensity = 1, heat }) {
     // Atlas cuando la fuente esté lista (mientras tanto, fillText).
     let cancelled = false
     const fontReady = document.fonts?.load
-      ? document.fonts.load("500 12px 'JetBrains Mono'").catch(() => null)
+      ? document.fonts.load("500 12px 'IBM Plex Mono'").catch(() => null)
       : Promise.resolve()
     fontReady.then(() => {
       if (!cancelled) buildAtlas()
@@ -315,7 +315,7 @@ export default function FireCanvas({ variant = 'hero', intensity = 1, heat }) {
           ctx.drawImage(sp.c, px - sp.px / 2, p.y - sp.px / 2, sp.px, sp.px)
         } else {
           ctx.globalAlpha = 1
-          ctx.font = `500 ${size.toFixed(1)}px 'JetBrains Mono', monospace`
+          ctx.font = `500 ${size.toFixed(1)}px 'IBM Plex Mono', monospace`
           ctx.fillStyle = bandColor(b).replace('rgb(', 'rgba(').replace(')', `,${op.toFixed(3)})`)
           ctx.fillText(p.ch, px, p.y)
         }

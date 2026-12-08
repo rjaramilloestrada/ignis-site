@@ -1,21 +1,17 @@
-import { motion } from 'framer-motion'
-import SplitText from './motif/SplitText.jsx'
-import { fadeUp } from '../motion.js'
-
-// Cabecera de sección: label mono, headline por líneas (con acento .ac-burn
-// donde toque) y subtexto. Vive dentro de un <Reveal> que aporta el stagger.
-export default function SectionHead({ label, lines, subtext, className = '', children }) {
+// Cabecera de sección: headline (con acento donde toque) y subtexto. Sin
+// etiqueta encima: el título se entiende solo. Estático: el movimiento de la
+// página se reserva para lo que comunica algo (hero, rail de la escalera).
+export default function SectionHead({ lines, subtext, className = '', children }) {
   return (
     <div className={`sec-head ${className}`}>
-      <motion.div variants={fadeUp} className="sec-label">
-        {label}
-      </motion.div>
-      <SplitText as="h2" mode="lines" className="sec-headline" lines={lines} />
-      {subtext && (
-        <motion.p variants={fadeUp} className="sec-subtext">
-          {subtext}
-        </motion.p>
-      )}
+      <h2 className="sec-headline">
+        {lines.map((line, i) => (
+          <span className="sec-line" key={i}>
+            {line}
+          </span>
+        ))}
+      </h2>
+      {subtext && <p className="sec-subtext">{subtext}</p>}
       {children}
     </div>
   )

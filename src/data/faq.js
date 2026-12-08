@@ -7,7 +7,7 @@ export const FAQ = [
   {
     id: 'funciona',
     q: '¿Cómo sé que va a funcionar?',
-    a: 'Porque ya pasó, varias veces. Dos aseguradoras distintas: un bróker con más de 300 clientes activos y una administradora que gestiona reclamos sobre 5 aseguradoras. Una imprenta consolidada con un taller evaluado 10/10. Una agencia de viajes. Cinco industrias, el mismo tipo de empresa: mediana, con un proceso que pesa y un decisor que quiere resolverlo. Está documentado arriba, no es una promesa.',
+    a: 'Porque ya pasó, varias veces. Dos empresas de seguros: un bróker que atendía a mano su cartera de clientes y una administradora que gestiona reclamos sobre 5 aseguradoras. Una imprenta consolidada con un taller evaluado 10/10. Una agencia de viajes. Cinco industrias, el mismo tipo de empresa: mediana, con un proceso que pesa y un decisor que quiere resolverlo.',
   },
   {
     id: 'gratis',
@@ -27,7 +27,7 @@ export const FAQ = [
   {
     id: 'ignis',
     q: '¿Por qué IGNIS y no un freelancer o una agencia genérica?',
-    a: 'Construimos nuestro propio producto con IA (Glipy) y software en producción para clientes (PULSE) antes de vendértelo, y ya aplicamos el mismo método en cinco industrias. No enseñamos teoría, enseñamos lo que usamos.',
+    a: 'Construimos nuestro propio producto con IA (Glipy) y software en producción para clientes (PULSE) antes de vendértelo, y ya aplicamos el mismo método en cinco industrias. En los talleres enseñamos las mismas herramientas que usamos en esos proyectos.',
   },
   {
     id: 'ahora',

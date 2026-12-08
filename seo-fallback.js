@@ -45,8 +45,8 @@ ${li(taller.benefits)}
 ${li(software.benefits)}
 <h4>${esc(software.capabilitiesLabel)}</h4>
 <ul>${VISIBLE_CAPABILITIES.map((c) => `<li>${esc(c.name)}: ${esc(c.blurb)}</li>`).join('')}</ul>
-<h2>Cómo trabajamos</h2>
-<ol>${PROCESS.map((p) => `<li>${esc(p.title)}: ${esc(p.desc)}</li>`).join('')}</ol>
+<h2>Qué recibes en cada etapa</h2>
+<ul>${PROCESS.map((p) => `<li>${esc(p.stage)}: ${esc(p.deliverable)}</li>`).join('')}</ul>
 <h2>Preguntas frecuentes</h2>
 ${FAQ.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('\n')}
 <h2>Guías</h2>

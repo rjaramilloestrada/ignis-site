@@ -19,10 +19,14 @@ export const SPRING = {
 // Offsets (s) de la secuencia de carga del hero, medidos desde la hidratación.
 export const LOAD = { logo: 0.05, label: 0.15, word: 0.25, tagline: 0.75, body: 0.9, ctas: 1.0, cue: 1.2 }
 
-// Reveal estándar de items (cards, párrafos, labels).
+// Items (cards, párrafos, botones): estáticos desde dic 2026. Si cada bloque
+// entra con fade-up, ninguno se destaca. El movimiento queda para lo que
+// comunica algo: la entrada del logotipo y la tagline del hero, el rail de la
+// escalera y el cambio de filtro de casos. Se conserva el nombre para no
+// tocar cada componente.
 export const fadeUp = {
-  hidden: { opacity: 0, y: 28 },
-  show: { opacity: 1, y: 0, transition: { duration: DUR.md, ease: EASE } },
+  hidden: { opacity: 1, y: 0 },
+  show: { opacity: 1, y: 0 },
 }
 
 // Reveal con más peso para headlines/wordmark.
@@ -42,14 +46,11 @@ export const wordReveal = {
   show: { y: 0, opacity: 1, transition: { duration: 0.6, ease: EASE } },
 }
 
-export const scaleIn = {
-  hidden: { opacity: 0, scale: 0.98 },
-  show: { opacity: 1, scale: 1, transition: { duration: DUR.md, ease: EASE } },
-}
+export const scaleIn = fadeUp
 
 // Ámbar → acento: el "encendido" de los acentos.
 export const ignite = {
-  hidden: { color: '#FFB33F' },
+  hidden: { color: '#D4B07E' },
   show: { color: '#FF4400', transition: { duration: 0.3, ease: EASE_IGNITE } },
 }
 

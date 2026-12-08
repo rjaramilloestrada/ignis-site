@@ -1,36 +1,34 @@
-import { motion } from 'framer-motion'
 import Reveal from './Reveal.jsx'
 import SectionHead from './SectionHead.jsx'
 import EmberLine from './motif/EmberLine.jsx'
-import BigNumeral from './motif/BigNumeral.jsx'
-import { PROCESS } from '../data/process.js'
-import { fadeUp, stagger } from '../motion.js'
+import { PROCESS, PROCESS_CASE } from '../data/process.js'
 
-// Cómo trabajamos: cuatro pasos sobre un rail horizontal que se enciende de
-// izquierda a derecha (EmberLine) y numerales que se rellenan en cascada.
+// Cómo trabajamos: qué entregamos en cada etapa, como tabla, y un caso real
+// que la aterriza. Sin numerales ni cajas iguales (la escalera ya numera).
 export default function Process() {
   return (
-    <Reveal as="section" id="proceso" className="section section-process" data-texture="true">
+    <Reveal as="section" id="proceso" className="section section-process">
       <EmberLine />
       <SectionHead
-        label="— El proceso"
-        lines={['Cómo', <span className="ac ac-burn">trabajamos.</span>]}
-        subtext="El diagnóstico no es una llamada de cortesía: es el primer producto, con entregable propio."
+        lines={['Qué recibes', <span className="ac">en cada etapa</span>]}
+        subtext="El diagnóstico es el primer servicio que contratas y tiene su propio entregable."
       />
 
-      <motion.div className="process-grid" variants={stagger(0.1, 0.12)}>
-        <EmberLine className="process-rail" />
-        {PROCESS.map((p, i) => (
-          <motion.div className="process-step" key={p.num} variants={fadeUp}>
-            <BigNumeral className="process-num" delay={0.45 + i * 0.12}>
-              {p.num}
-            </BigNumeral>
-            <div className="process-tag">{p.tag}</div>
-            <h3 className="process-title">{p.title}</h3>
-            <p className="process-desc">{p.desc}</p>
-          </motion.div>
+      <dl className="process-table">
+        {PROCESS.map((p) => (
+          <div className="process-row" key={p.stage}>
+            <dt className="process-stage">
+              {p.stage}
+              <span className="process-when">{p.when}</span>
+            </dt>
+            <dd className="process-deliverable">{p.deliverable}</dd>
+          </div>
         ))}
-      </motion.div>
+      </dl>
+
+      <p className="process-case">
+        <strong>{PROCESS_CASE.client}</strong> {PROCESS_CASE.text}
+      </p>
     </Reveal>
   )
 }
