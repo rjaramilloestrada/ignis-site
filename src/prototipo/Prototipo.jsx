@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import Doors from './Doors.jsx'
-import { DAY, DOORS, RESULTS, SERVICES, SIGNS, diagnose } from './data.js'
+import { CASES, DAY, DOORS, RESULTS, SERVICES, SIGNS, diagnose } from './data.js'
 import { WHATSAPP_NUMBER, waLink } from '../constants.js'
 
 const external = { target: '_blank', rel: 'noopener noreferrer' }
@@ -10,8 +10,9 @@ function Nav() {
     <nav className="p-nav" aria-label="Principal">
       <a className="p-logo" href="#inicio">IGNIS</a>
       <div className="p-nav-links">
-        <a href="#dia">Un día con IA</a>
+        <a href="#dia">Ejemplos</a>
         <a href="#servicios">Servicios</a>
+        <a href="#casos">Casos</a>
         <a href="#nosotros">Nosotros</a>
       </div>
       <a className="p-nav-cta" href={waLink('auditoria')} {...external}>Pedir auditoría</a>
@@ -19,12 +20,18 @@ function Nav() {
   )
 }
 
+const TURN = 5000
+
 function Hero() {
   const sectionRef = useRef(null)
   const copyRef = useRef(null)
   const slotRef = useRef(null)
   const progressRef = useRef(0)
-  const focusRef = useRef(-1)
+  const [active, setActive] = useState(0)
+  const [playing, setPlaying] = useState(
+    () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  )
+  const door = DOORS[active]
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -47,39 +54,64 @@ function Hero() {
     }
   }, [])
 
+  // Las puertas se turnan solas hasta que la persona elige una o las pausa.
+  useEffect(() => {
+    if (!playing) return undefined
+    const timer = setTimeout(() => setActive((i) => (i + 1) % DOORS.length), TURN)
+    return () => clearTimeout(timer)
+  }, [playing, active])
+
+  const choose = (i) => {
+    setPlaying(false)
+    setActive(i)
+  }
+
   return (
     <header className="p-hero" id="inicio" ref={sectionRef}>
       <div className="p-hero-stage">
-        <Doors slotRef={slotRef} progressRef={progressRef} focusRef={focusRef} />
+        <Doors slotRef={slotRef} progressRef={progressRef} active={active} />
         <div className="p-hero-grid" ref={copyRef}>
           <div className="p-hero-copy">
-            <h1>Ponemos la IA a <em>trabajar</em> en tu empresa.</h1>
+            <h1>Usa la IA en tu negocio <em>sin ser técnico.</em></h1>
             <p>
-              Encontramos dónde la IA le quita carga a tu equipo y la ponemos en marcha juntos. Desde
-              Guayaquil, para empresas de Ecuador.
+              Te ayudamos a implementarla de forma sencilla. Tú conoces tu trabajo. De la parte
+              técnica nos ocupamos nosotros.
             </p>
             <div className="p-actions">
               <a className="p-btn" href={waLink('auditoria')} {...external}>Pedir mi auditoría</a>
-              <a className="p-link" href="#dia">Ver un día con IA</a>
+              <a className="p-link" href="#dia">Ver un ejemplo</a>
             </div>
           </div>
           <div className="p-doors">
-            <div className="p-doors-slot" ref={slotRef} />
-            <ul className="p-doors-labels" aria-label="Servicios">
-              {DOORS.map((door, i) => (
-                <li key={door.id}>
-                  <a
-                    href={`#${door.id}`}
-                    onPointerEnter={() => { focusRef.current = i }}
-                    onPointerLeave={() => { focusRef.current = -1 }}
-                    onFocus={() => { focusRef.current = i }}
-                    onBlur={() => { focusRef.current = -1 }}
-                  >
-                    {door.label}
-                  </a>
-                </li>
+            <div className="p-doors-stage">
+              <div className="p-doors-slot" ref={slotRef}>
+                {DOORS.map((d, i) => (
+                  <button key={d.id} type="button" tabIndex={-1} aria-hidden="true" onClick={() => choose(i)} />
+                ))}
+              </div>
+            </div>
+            <div className="p-doors-labels" role="group" aria-label="Cómo te ayudamos">
+              {DOORS.map((d, i) => (
+                <button key={d.id} type="button" aria-pressed={i === active} onClick={() => choose(i)}>
+                  {d.label}
+                  {i === active && playing && <span className="p-turn" key={active} />}
+                </button>
               ))}
-            </ul>
+              <button
+                type="button"
+                className="p-pause"
+                aria-label={playing ? 'Pausar la rotación' : 'Reanudar la rotación'}
+                onClick={() => setPlaying((v) => !v)}
+              >
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path d={playing ? 'M3 2h4v12H3zM9 2h4v12H9z' : 'M3 1l11 7-11 7z'} />
+                </svg>
+              </button>
+            </div>
+            <div className="p-talk" key={active} aria-live={playing ? 'off' : 'polite'}>
+              <p className="p-says">«{door.says}»</p>
+              <p className="p-we">{door.we}</p>
+            </div>
           </div>
         </div>
       </div>
@@ -112,7 +144,7 @@ function Day() {
       <div className="p-wrap">
         <div className="p-head">
           <h2>El mismo trabajo. Otro día.</h2>
-          <p>Elige una tarea y mira qué cambia cuando la IA entra al proceso.</p>
+          <p>Elige una tarea y mira qué cambia con IA. No hay que programar nada.</p>
         </div>
         <fieldset className="p-tabs">
           <legend className="p-sr">Tarea</legend>
@@ -139,7 +171,7 @@ function Day() {
           {/* key: la puerta se vuelve a abrir con cada tarea. */}
           <div className={`p-with ${seen ? 'is-open' : ''}`} key={scene.id}>
             <div className="p-with-inner">
-              <h3>Con IA en el proceso</h3>
+              <h3>Con IA</h3>
               <p className="p-doc">{scene.doc}</p>
               <dl>
                 {scene.rows.map(([k, v], i) => (
@@ -257,44 +289,66 @@ function Services() {
   )
 }
 
+function Cases() {
+  return (
+    <section className="p-section p-ink" id="casos">
+      <div className="p-wrap">
+        <div className="p-head">
+          <h2>Ya funciona en negocios como el tuyo.</h2>
+        </div>
+        <div className="p-cases">
+          {CASES.map((c) => (
+            <article key={c.id}>
+              <h3>{c.name}</h3>
+              <p className="p-industry">{c.industry}</p>
+              <p>{c.what}</p>
+              <p className="p-outcome">{c.result}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
 function About() {
   return (
-    <section className="p-section p-ink" id="nosotros">
+    <section className="p-section p-orange" id="nosotros">
       <div className="p-wrap">
-        <h2 className="p-manifesto">
-          Ecuador tiene el talento para liderar la IA en la región. <em>Nosotros ya estamos construyendo.</em>
-        </h2>
+        <h2 className="p-manifesto">Tu persona de confianza para la IA.</h2>
+        <p className="p-lead">
+          Sea cual sea tu industria, estés donde estés. Empezamos en Guayaquil y trabajamos con
+          cualquier región.
+        </p>
         <div className="p-about">
           <div>
-            <h3>La usamos antes de enseñarla</h3>
-            <p>
-              Creamos Glipy, nuestra propia app de salud en español. Lo que aprendemos construyendo
-              es lo que llevamos a tu empresa.
-            </p>
+            <h3>Hablamos claro</h3>
+            <p>Si algo no se entiende sin saber de tecnología, lo explicamos de otra forma.</p>
           </div>
           <div>
-            <h3>Conocemos cómo se trabaja aquí</h3>
-            <p>
-              La ley de protección de datos, el SRI y las decisiones de una empresa familiar son
-              parte de cada proyecto, desde el primer día.
-            </p>
+            <h3>La usamos antes de enseñarla</h3>
+            <p>Construimos nuestros propios productos con IA. Te llevamos lo que ya probamos.</p>
           </div>
           <div>
             <h3>Te quedas con todo</h3>
-            <p>
-              Documentamos, capacitamos y entregamos los accesos. Tu equipo opera por su cuenta, con
-              nuestro soporte cuando lo necesite.
-            </p>
+            <p>Tu equipo opera por su cuenta, con nuestro soporte cuando lo necesite.</p>
           </div>
         </div>
         <dl className="p-mission">
           <div>
             <dt>Misión</dt>
-            <dd>Poner la IA a trabajar dentro de las empresas ecuatorianas, para que su gente tenga más tiempo, cometa menos errores y decida mejor.</dd>
+            <dd>
+              Ayudar a personas y empresas sin conocimientos técnicos a implementar inteligencia
+              artificial de una manera dinámica y sencilla, sin pasar por procesos largos y
+              complicados.
+            </dd>
           </div>
           <div>
             <dt>Visión</dt>
-            <dd>Que usar bien la IA sea parte normal del trabajo en Ecuador, y que la región mire hacia aquí para aprender cómo se hace.</dd>
+            <dd>
+              Que usar bien la IA sea parte normal del trabajo, en Ecuador y en cualquier región, y
+              ser la persona de confianza para lograrlo en cualquier industria.
+            </dd>
           </div>
         </dl>
       </div>
@@ -332,6 +386,7 @@ export default function Prototipo() {
         <Day />
         <Diagnosis />
         <Services />
+        <Cases />
         <About />
       </main>
       <Close />

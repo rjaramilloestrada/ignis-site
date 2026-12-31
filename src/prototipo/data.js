@@ -1,10 +1,26 @@
 // Contenido del prototipo. Las escenas de DAY son ejemplos ilustrativos (la
 // página lo dice): no describen a un cliente ni prometen cifras.
 
+// Cada puerta responde a algo que diría una persona no técnica.
 export const DOORS = [
-  { id: 'auditoria', label: 'Auditoría' },
-  { id: 'taller', label: 'Taller' },
-  { id: 'software', label: 'Software' },
+  {
+    id: 'auditoria',
+    label: 'Auditoría',
+    says: 'Quiero usar IA, pero no sé por dónde empezar.',
+    we: 'Revisamos cómo trabajas y te decimos qué hacer primero.',
+  },
+  {
+    id: 'taller',
+    label: 'Taller',
+    says: 'Mi equipo no es técnico.',
+    we: 'Le enseñamos a usar la IA con su propio trabajo.',
+  },
+  {
+    id: 'software',
+    label: 'Software',
+    says: 'Se nos va el día copiando datos.',
+    we: 'Construimos la herramienta que lo hace por ustedes.',
+  },
 ]
 
 export const DAY = [
@@ -123,8 +139,8 @@ export const SERVICES = [
     name: 'Taller a la medida',
     problem: 'Tu equipo usa IA sin método, o todavía no la usa.',
     get: 'Dos sesiones sobre el trabajo real de tu equipo: qué pedirle a la IA, cómo verificarlo y qué no compartir nunca.',
-    proofLabel: 'Ya lo hicimos',
-    proof: 'Grupo Gráfico Abad evaluó su taller con 10/10.',
+    proofLabel: 'Qué necesitas',
+    proof: 'Ganas de probar. No hace falta saber de tecnología.',
   },
   {
     id: 'software',
@@ -132,7 +148,39 @@ export const SERVICES = [
     name: 'Software a la medida',
     problem: 'Un proceso manual te cuesta horas todos los días.',
     get: 'Un primer alcance corto, funcionando y conectado con lo que ya usas. Lo siguiente se decide con resultados a la vista.',
-    proofLabel: 'Ya lo hicimos',
-    proof: 'PULSE maneja sus clases, instructores y pagos en una app que construimos.',
+    proofLabel: 'Qué necesitas',
+    proof: 'Contarnos cómo lo haces hoy. De la parte técnica nos ocupamos nosotros.',
+  },
+]
+
+// Solo trabajo entregado y con nombre publicable (ver src/data/cases.js).
+export const CASES = [
+  {
+    id: 'abad',
+    name: 'Grupo Gráfico Abad',
+    industry: 'Imprenta y empaque',
+    what: 'Un equipo sin perfil técnico aprendió a usar IA sobre los flujos reales de su imprenta, en dos sesiones.',
+    result: 'Calificó el taller con 10/10.',
+  },
+  {
+    id: 'pulse',
+    name: 'PULSE: Beat & Burn',
+    industry: 'Fitness',
+    what: 'Construimos desde cero la app donde sus clientes compran créditos y reservan clases.',
+    result: 'Agenda, instructores, pagos y reportes en un solo lugar.',
+  },
+  {
+    id: 'agensitur',
+    name: 'Agensitur',
+    industry: 'Agencia de viajes',
+    what: 'Un taller intensivo de cuatro horas, preparado para la forma en que trabaja una agencia.',
+    result: 'Las bases de la IA para todo el equipo, en una sola sesión.',
+  },
+  {
+    id: 'glipy',
+    name: 'Glipy',
+    industry: 'Salud, producto propio',
+    what: 'Nuestra app para llevar el control de medicación GLP-1, en español y para iOS y Android.',
+    result: 'Registrar una dosis toma menos de 10 segundos.',
   },
 ]
